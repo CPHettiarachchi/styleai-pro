@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StyleAI Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark">S</div>
+      <div class="logo-text-wrap">
+        <span class="logo-name">StyleAI <span class="logo-pro">Pro</span></span>
+        <span class="logo-tagline">Multi-Agent Marketing System</span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <span class="nav-pill">5 AI Agents</span>
+      <span class="nav-pill">Groq / LLaMA 3.3</span>
+      <span class="nav-pill nav-highlight">Live Email Campaigns</span>
+    </nav>
+  </div>
+</header>
+
+<div class="pipeline-strip">
+  <span class="pipe-step" id="pipe1"><span class="pipe-n">01</span><span class="pipe-l">Product Analyst</span></span>
+  <span class="pipe-line"></span>
+  <span class="pipe-step" id="pipe2"><span class="pipe-n">02</span><span class="pipe-l">Audience Segmenter</span></span>
+  <span class="pipe-line"></span>
+  <span class="pipe-step" id="pipe3"><span class="pipe-n">03</span><span class="pipe-l">Content Creator</span></span>
+  <span class="pipe-line"></span>
+  <span class="pipe-step" id="pipe4"><span class="pipe-n">04</span><span class="pipe-l">Email Writer</span></span>
+  <span class="pipe-line"></span>
+  <span class="pipe-step" id="pipe5"><span class="pipe-n">05</span><span class="pipe-l">Reply Bot</span></span>
+</div>
+
+<main>
+  <aside class="sidebar">
+
+    <div class="s-section">
+      <p class="s-title">API Configuration</p>
+      <div class="field">
+        <label>Groq API Key <span class="req">*</span>
+          <a href="https://console.groq.com" target="_blank" class="ext-link">Get free ↗</a>
+        </label>
+        <div class="input-row">
+          <input type="password" id="apiKey" placeholder="gsk_..."/>
+          <button class="vis-btn" onclick="toggleVis('apiKey')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Brand / Store Name <span class="hint">click to fill</span></label>
+        <input type="text" id="brandName" placeholder="e.g. Bloom Boutique"/>
+        <div class="chip-row">
+          <button class="chip" onclick="setBrand('Bloom Boutique')">Bloom Boutique</button>
+          <button class="chip" onclick="setBrand('Ceylonista')">Ceylonista</button>
+          <button class="chip" onclick="setBrand('The Label Collective')">The Label Collective</button>
+          <button class="chip" onclick="setBrand('Maison Kova')">Maison Kova</button>
+          <button class="chip" onclick="setBrand('Velvet &amp; Co.')">Velvet &amp; Co.</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <p class="s-title">Product <span class="hint">click a sample to load</span></p>
+      <div class="field">
+        <div class="textarea-wrap">
+          <textarea id="productInput" rows="5" placeholder="Describe your product — fabric, colour, sizes, price, occasion..."></textarea>
+          <span class="char-count" id="charCount">0 / 600</span>
+        </div>
+      </div>
+      <div class="sample-grid">
+        <button class="sample-card" onclick="loadProduct(0)">
+          <span class="sc-tag">Dress</span>
+          <span class="sc-name">Floral Midi Dress</span>
+          <span class="sc-sub">Light pink · Cotton blend · Rs 3,500</span>
+        </button>
+        <button class="sample-card" onclick="loadProduct(1)">
+          <span class="sc-tag">Top</span>
+          <span class="sc-name">Linen Crop Top</span>
+          <span class="sc-sub">Off-white · 100% Linen · Rs 1,800</span>
+        </button>
+        <button class="sample-card" onclick="loadProduct(2)">
+          <span class="sc-tag">Coord</span>
+          <span class="sc-name">Batik Co-ord Set</span>
+          <span class="sc-sub">Indigo and Rust · Handloom · Rs 5,200</span>
+        </button>
+        <button class="sample-card" onclick="loadProduct(3)">
+          <span class="sc-tag">Jacket</span>
+          <span class="sc-name">Oversized Blazer</span>
+          <span class="sc-sub">Charcoal · Unisex cut · Rs 6,800</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <p class="s-title">Content Settings</p>
+      <div class="field">
+        <label>Platforms <span class="hint">select one or more</span></label>
+        <div class="tog-grid">
+          <label class="tog"><input type="checkbox" name="platform" value="Instagram" checked/><span>Instagram</span></label>
+          <label class="tog"><input type="checkbox" name="platform" value="Facebook"/><span>Facebook</span></label>
+          <label class="tog"><input type="checkbox" name="platform" value="TikTok"/><span>TikTok</span></label>
+          <label class="tog"><input type="checkbox" name="platform" value="WhatsApp"/><span>WhatsApp</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Tones <span class="hint">select one or more</span></label>
+        <div class="tog-grid">
+          <label class="tog"><input type="checkbox" name="tone" value="Casual" checked/><span>Casual</span></label>
+          <label class="tog"><input type="checkbox" name="tone" value="Professional"/><span>Professional</span></label>
+          <label class="tog"><input type="checkbox" name="tone" value="Luxury"/><span>Luxury</span></label>
+          <label class="tog"><input type="checkbox" name="tone" value="Playful"/><span>Playful</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <p class="s-title">Email Campaign <span class="opt-tag">optional</span></p>
+      <label class="switch-row">
+        <input type="checkbox" id="sendEmailsToggle" onchange="toggleEmailSection()"/>
+        <span class="switch"><span class="sw-thumb"></span></span>
+        <span>Enable email sending</span>
+      </label>
+      <div id="emailSection" class="collapsible hidden">
+        <div class="info-note">
+          Uses Gmail SMTP with an App Password — not your real password.
+          <a href="https://myaccount.google.com/apppasswords" target="_blank" class="ext-link">Create one ↗</a>
+        </div>
+        <div class="field">
+          <label>Your Gmail Address</label>
+          <input type="email" id="senderEmail" placeholder="yourstore@gmail.com"/>
+        </div>
+        <div class="field">
+          <label>App Password
+            <a href="https://myaccount.google.com/apppasswords" target="_blank" class="ext-link">How? ↗</a>
+          </label>
+          <div class="input-row">
+            <input type="password" id="appPassword" placeholder="xxxx xxxx xxxx xxxx"/>
+            <button class="vis-btn" onclick="toggleVis('appPassword')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <p class="s-title">Customer List <span class="opt-tag">enables Agent 2 + 4</span></p>
+      <div class="csv-drop" id="csvDropZone"
+           onclick="document.getElementById('csvInput').click()"
+           ondragover="event.preventDefault();this.classList.add('over')"
+           ondragleave="this.classList.remove('over')"
+           ondrop="handleDrop(event)">
+        <input type="file" id="csvInput" accept=".csv" style="display:none" onchange="handleCsvFile(event)"/>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="csv-label">Drop CSV or click to upload</span>
+        <span class="csv-sub">Columns: name, email, interest</span>
+      </div>
+      <div class="csv-row">
+        <a href="/static/sample_customers.csv" download class="text-btn">Download sample CSV</a>
+        <button class="text-btn" onclick="loadSampleCustomers()">Load sample data</button>
+      </div>
+      <div id="csvStatus" class="status-note hidden"></div>
+
+      <div class="or-line"><span>or add manually</span></div>
+
+      <div class="manual-row">
+        <input type="text"  id="custName"     placeholder="Name"/>
+        <input type="email" id="custEmail"    placeholder="Email"/>
+        <input type="text"  id="custInterest" placeholder="Interest"/>
+        <button class="add-btn" onclick="addCustomer()">Add</button>
+      </div>
+
+      <div id="customerList" class="cust-list"></div>
+
+      <div class="list-foot">
+        <button class="text-btn danger" onclick="clearCustomers()">Clear all</button>
+        <span id="custCount" class="count-badge"></span>
+      </div>
+    </div>
+
+    <button id="runBtn" onclick="generate()">
+      <span id="btnText">Run Agent Pipeline</span>
+      <div id="btnSpinner" class="btn-spin hidden"></div>
+    </button>
+
+    <div id="agentLog" class="agent-log hidden"></div>
+    <div id="errorBox" class="error-msg hidden"></div>
+
+  </aside>
+
+  <section class="content-panel" id="outputPanel">
+
+    <div id="placeholder" class="empty-state">
+      <div class="empty-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h2>5-Agent AI Pipeline</h2>
+      <p>Fill in your product details and run the pipeline to generate content, email campaigns, and customer replies.</p>
+      <div class="agent-list">
+        <div class="agent-row"><span class="a-num">01</span><div><strong>Product Analyst</strong><span>Extracts structured product intelligence</span></div></div>
+        <div class="agent-row"><span class="a-num">02</span><div><strong>Audience Segmenter</strong><span>Groups customers by behaviour and interest</span></div></div>
+        <div class="agent-row"><span class="a-num">03</span><div><strong>Content Creator</strong><span>Generates content for every platform and tone combination</span></div></div>
+        <div class="agent-row"><span class="a-num">04</span><div><strong>Email Campaign Writer</strong><span>Writes personalised emails per customer segment</span></div></div>
+        <div class="agent-row"><span class="a-num">05</span><div><strong>Customer Reply Bot</strong><span>Safe, on-brand DM reply variations</span></div></div>
+      </div>
+    </div>
+
+    <div id="results" class="hidden">
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('tabContent',this)">Content</button>
+        <button class="tab" onclick="showTab('tabEmails',this)">Email Campaign</button>
+        <button class="tab" onclick="showTab('tabReplies',this)">Replies</button>
+        <button class="tab" onclick="showTab('tabInsights',this)">Insights</button>
+      </div>
+
+      <div id="tabContent" class="tab-pane">
+        <div id="contentCombos"></div>
+      </div>
+
+      <div id="tabEmails" class="tab-pane hidden">
+        <div id="segmentsSection"></div>
+        <div id="emailCards"></div>
+        <div id="noEmailsMsg" class="empty-tab hidden">
+          <p>No customers added. Upload a CSV or add customers manually to enable the email campaign agent.</p>
+        </div>
+      </div>
+
+      <div id="tabReplies" class="tab-pane hidden">
+        <div class="card">
+          <div class="card-hd">
+            <h3>Customer Reply Variations</h3>
+            <span class="a-badge">Agent 5</span>
+            <span class="safe-tag">Safe — no stock / order confirmation</span>
+          </div>
+          <div class="reply-tabs">
+            <button class="rtab active" onclick="switchReply(1,this)">Variation 1</button>
+            <button class="rtab" onclick="switchReply(2,this)">Variation 2</button>
+          </div>
+          <p id="reply1" class="body-text"></p>
+          <p id="reply2" class="body-text hidden"></p>
+          <button class="copy-btn" style="margin-top:14px" onclick="copyActiveReply()">Copy</button>
+        </div>
+      </div>
+
+      <div id="tabInsights" class="tab-pane hidden">
+        <div class="card">
+          <div class="card-hd">
+            <h3>Product Intelligence</h3>
+            <span class="a-badge">Agent 1</span>
+          </div>
+          <div id="insightGrid" class="insight-grid"></div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="card-hd">
+            <h3>Audience Segments</h3>
+            <span class="a-badge">Agent 2</span>
+          </div>
+          <div id="segmentInsights"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>StyleAI Pro &nbsp;&middot;&nbsp; 5-Agent Marketing Pipeline &nbsp;&middot;&nbsp; Groq + LLaMA 3.3 70B</p>
+</footer>
+
+<!-- Modal -->
+<div id="sendModal" class="modal-bg hidden" onclick="if(event.target===this)closeSendModal()">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3>Send Content to Email</h3>
+      <button class="modal-close" onclick="closeSendModal()">&#x2715;</button>
+    </div>
+    <p class="modal-sub">Send this content block as a formatted email to any address.</p>
+    <div class="field">
+      <label>Recipient Email <span class="req">*</span></label>
+      <input type="email" id="modalToEmail" placeholder="recipient@example.com"/>
+    </div>
+    <div class="field">
+      <label>Your Gmail Address <span class="req">*</span></label>
+      <input type="email" id="modalSenderEmail" placeholder="yourstore@gmail.com"/>
+    </div>
+    <div class="field">
+      <label>Gmail App Password <span class="req">*</span>
+        <a href="https://myaccount.google.com/apppasswords" target="_blank" class="ext-link">Get one ↗</a>
+      </label>
+      <div class="input-row">
+        <input type="password" id="modalAppPassword" placeholder="xxxx xxxx xxxx xxxx"/>
+        <button class="vis-btn" onclick="toggleVis('modalAppPassword')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="modalStatus" class="modal-status hidden"></div>
+    <div class="modal-ft">
+      <button class="ghost-btn" onclick="closeSendModal()">Cancel</button>
+      <button id="modalSendBtn" class="primary-btn" onclick="sendContentEmail()">Send Email</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let customers=[], activeReply=1, _activeSendIdx=null;
+
+const SAMPLES=[
+  `Floral summer midi dress. Colour: light pink with a subtle white floral print. Fabric: cotton-linen blend, breathable and lightweight. Sizes: XS, S, M, L, XL. Features: elasticated waist, midi length, short puff sleeves, lined skirt. Perfect for beach outings, brunches, garden parties. Price: Rs 3,500. Limited stock.`,
+  `Linen crop top. Colour: off-white / natural. Fabric: 100% washed linen, relaxed and soft. Sizes: S, M, L. Features: square neckline, cropped at the waist, slightly boxy fit, single chest pocket. Pairs well with wide-leg trousers or high-waisted skirts. Price: Rs 1,800.`,
+  `Batik co-ord set — two-piece. Top: short-sleeved relaxed fit shirt. Bottom: wide-leg culottes. Fabric: handloom batik cotton, traditional Sri Lankan print with a geometric pattern. Colours: indigo and rust. Sizes: XS-XL. Great for cultural events and casual evenings. Price: Rs 5,200 for the set.`,
+  `Oversized blazer. Colour: charcoal grey with a subtle pinstripe. Fabric: structured ponte fabric. Unisex cut — runs slightly large. Sizes: XS, S, M, L, XL, XXL. Features: double-button closure, two front pockets, padded shoulders. Price: Rs 6,800.`
+];
+
+function toggleVis(id){const e=document.getElementById(id);e.type=e.type==="password"?"text":"password";}
+function toggleEmailSection(){document.getElementById("emailSection").classList.toggle("hidden",!document.getElementById("sendEmailsToggle").checked);}
+function setBrand(v){document.getElementById("brandName").value=v;}
+function loadProduct(i){document.getElementById("productInput").value=SAMPLES[i];updateChar();}
+function updateChar(){
+  const n=document.getElementById("productInput").value.length;
+  const el=document.getElementById("charCount");
+  el.textContent=n+" / 600";el.style.color=n>550?"var(--red)":"";}
+document.getElementById("productInput").addEventListener("input",updateChar);
+function esc(s){if(!s)return"";return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function showError(msg){const el=document.getElementById("errorBox");el.textContent=msg;el.classList.remove("hidden");}
+
+function handleDrop(e){
+  e.preventDefault();document.getElementById("csvDropZone").classList.remove("over");
+  const f=e.dataTransfer.files[0];
+  if(f&&f.name.endsWith(".csv"))parseCsv(f);else showError("Please drop a .csv file.");}
+function handleCsvFile(e){if(e.target.files[0])parseCsv(e.target.files[0]);}
+function parseCsv(file){
+  const r=new FileReader();
+  r.onload=e=>{
+    const lines=e.target.result.trim().split("\n");
+    const h=lines[0].toLowerCase().split(",").map(x=>x.trim().replace(/"/g,""));
+    const ni=h.indexOf("name"),ei=h.indexOf("email"),ii=h.indexOf("interest");
+    if(ni<0||ei<0){showError("CSV needs 'name' and 'email' columns.");return;}
+    let added=0,skipped=0;
+    for(let i=1;i<lines.length;i++){
+      const c=lines[i].split(",").map(x=>x.trim().replace(/^"|"$/g,""));
+      const name=c[ni]||"",email=c[ei]||"",interest=ii>=0?(c[ii]||""):"";
+      if(!name||!email||customers.find(x=>x.email===email)){skipped++;continue;}
+      customers.push({name,email,interest});added++;}
+    const s=document.getElementById("csvStatus");
+    s.textContent="Imported "+added+" customer"+(added!==1?"s":"")+(skipped?" ("+skipped+" skipped)":"")+" from "+file.name+".";
+    s.classList.remove("hidden");setTimeout(()=>s.classList.add("hidden"),5000);
+    renderCustomers();};r.readAsText(file);}
+
+function addCustomer(){
+  const name=document.getElementById("custName").value.trim();
+  const email=document.getElementById("custEmail").value.trim();
+  const interest=document.getElementById("custInterest").value.trim();
+  if(!name||!email){showError("Name and email are required.");return;}
+  if(customers.find(c=>c.email===email)){showError("Email already in list.");return;}
+  customers.push({name,email,interest});
+  ["custName","custEmail","custInterest"].forEach(id=>document.getElementById(id).value="");
+  renderCustomers();}
+function removeCustomer(email){customers=customers.filter(c=>c.email!==email);renderCustomers();}
+function renderCustomers(){
+  document.getElementById("custCount").textContent=customers.length?customers.length+" customer"+(customers.length>1?"s":""):"";
+  document.getElementById("cust-list")?null:null;
+  document.getElementById("customerList").innerHTML=customers.map(c=>`
+    <div class="cust-item">
+      <div class="cust-av">${c.name[0].toUpperCase()}</div>
+      <div class="cust-info">
+        <span class="cust-name">${esc(c.name)}</span>
+        <span class="cust-meta">${esc(c.email)}${c.interest?" · "+esc(c.interest):""}</span>
+      </div>
+      <button class="cust-del" onclick="removeCustomer('${c.email.replace(/'/g,"\\'")}')">&#x2715;</button>
+    </div>`).join("");}
+function loadSampleCustomers(){
+  customers=[
+    {name:"Anika Perera",email:"anika@example.com",interest:"floral dresses summer"},
+    {name:"Savindi Fernando",email:"savindi@example.com",interest:"casual cotton wear"},
+    {name:"Dilini Silva",email:"dilini@example.com",interest:"luxury formal outfits"},
+    {name:"Rashmi Jayawardena",email:"rashmi@example.com",interest:"streetwear bold colours"},
+    {name:"Thilini Bandara",email:"thilini@example.com",interest:"office wear professional"},
+    {name:"Nadeesha Rodrigo",email:"nadeesha@example.com",interest:"beachwear vacation"},
+  ];renderCustomers();}
+function clearCustomers(){customers=[];renderCustomers();}
+
+function setPipeStep(n){for(let i=1;i<=5;i++){
+  const el=document.getElementById("pipe"+i);
+  el.className="pipe-step"+(i<n?" done":i===n?" active":"");}}
+function logAgent(msg,type="info"){
+  const log=document.getElementById("agentLog");log.classList.remove("hidden");
+  const d=document.createElement("div");
+  d.className="log-line"+(type==="success"?" l-ok":type==="email"?" l-em":type==="error"?" l-err":"");
+  d.textContent=msg;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+
+async function generate(){
+  const apiKey=document.getElementById("apiKey").value.trim();
+  const productInput=document.getElementById("productInput").value.trim();
+  const brandName=document.getElementById("brandName").value.trim();
+  const sendEmails=document.getElementById("sendEmailsToggle").checked;
+  const senderEmail=document.getElementById("senderEmail")?.value.trim()||"";
+  const appPassword=document.getElementById("appPassword")?.value.trim()||"";
+  const platforms=[...document.querySelectorAll('input[name="platform"]:checked')].map(i=>i.value);
+  const tones=[...document.querySelectorAll('input[name="tone"]:checked')].map(i=>i.value);
+
+  document.getElementById("errorBox").classList.add("hidden");
+  document.getElementById("agentLog").innerHTML="";
+  document.getElementById("agentLog").classList.add("hidden");
+
+  if(!apiKey){showError("Groq API key is required.");return;}
+  if(!productInput){showError("Product details are required.");return;}
+  if(!platforms.length){showError("Select at least one platform.");return;}
+  if(!tones.length){showError("Select at least one tone.");return;}
+  if(sendEmails&&(!senderEmail||!appPassword)){showError("Gmail address and App Password required.");return;}
+
+  const btn=document.getElementById("runBtn");
+  btn.disabled=true;
+  document.getElementById("btnText").textContent="Running...";
+  document.getElementById("btnSpinner").classList.remove("hidden");
+
+  const delay=ms=>new Promise(r=>setTimeout(r,ms));
+  setPipeStep(1);logAgent("Agent 1 — Analysing product...");await delay(300);
+  setPipeStep(2);logAgent("Agent 2 — Segmenting customers...");await delay(300);
+  setPipeStep(3);logAgent("Agent 3 — Generating content ("+platforms.length+"x"+tones.length+" combos)...");await delay(300);
+  setPipeStep(4);logAgent("Agent 4 — Writing "+customers.length+" email(s)...");await delay(300);
+  setPipeStep(5);logAgent("Agent 5 — Generating reply variations...");
+
+  try{
+    const res=await fetch("/generate",{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({api_key:apiKey,product_input:productInput,brand_name:brandName,
+        platforms,tones,customers,send_emails:sendEmails,
+        sender_email:senderEmail,app_password:appPassword})});
+    const data=await res.json();
+    if(!res.ok||data.error)throw new Error(data.error||"Unknown error");
+    setPipeStep(6);
+    logAgent("All 5 agents completed.","success");
+    if(data.email_results?.length){
+      const sent=data.email_results.filter(e=>e.sent).length,total=data.email_results.length;
+      logAgent(sendEmails?sent+"/"+total+" emails delivered.":total+" emails ready.","email");}
+    renderResults(data);
+  }catch(err){
+    logAgent(err.message,"error");showError(err.message);setPipeStep(0);
+  }finally{
+    btn.disabled=false;
+    document.getElementById("btnText").textContent="Run Agent Pipeline";
+    document.getElementById("btnSpinner").classList.add("hidden");}}
+
+function renderResults(data){
+  document.getElementById("placeholder").classList.add("hidden");
+  document.getElementById("results").classList.remove("hidden");
+
+  window._combos=data.content_combos||[];
+  document.getElementById("contentCombos").innerHTML=window._combos.map((c,i)=>`
+    <div class="card combo-card">
+      <div class="combo-meta">
+        <span class="meta-tag mt-platform">${esc(c.platform)}</span>
+        <span class="meta-tag mt-tone">${esc(c.tone)}</span>
+        <button class="send-btn" onclick="openSendModal(${i})">Send to Email</button>
+      </div>
+      <div class="field-block">
+        <div class="fb-header">
+          <span class="fb-label">SEO Title</span>
+          <button class="copy-btn" onclick="copyById('seo${i}',this)">Copy</button>
+        </div>
+        <p id="seo${i}" class="seo-val">${esc(c.seo_title)}</p>
+      </div>
+      <div class="field-block">
+        <div class="fb-header">
+          <span class="fb-label">Product Description</span>
+          <button class="copy-btn" onclick="copyById('desc${i}',this)">Copy</button>
+        </div>
+        <p id="desc${i}" class="body-text">${esc(c.product_description)}</p>
+      </div>
+      <div class="field-block">
+        <div class="fb-header">
+          <span class="fb-label">${esc(c.platform)} Caption</span>
+          <button class="copy-btn" onclick="copyById('cap${i}',this)">Copy</button>
+        </div>
+        <p id="cap${i}" class="body-text caption-text">${esc(c.social_caption)}</p>
+        <div class="cap-foot">
+          <span class="char-tag">${(c.social_caption||"").length} chars</span>
+          ${c.cta?`<span class="cta-tag">${esc(c.cta)}</span>`:""}
+        </div>
+      </div>
+      <div class="field-block">
+        <div class="fb-header">
+          <span class="fb-label">Hashtags</span>
+          <button class="copy-btn" onclick="copyHashtags('htg${i}',this)">Copy All</button>
+        </div>
+        <div id="htg${i}" class="tag-wrap">
+          ${(c.hashtags||[]).map(h=>`<span class="htag">${esc(h)}</span>`).join("")}
+        </div>
+      </div>
+    </div>`).join("");
+
+  const emails=data.email_results||[];
+  if(!emails.length){
+    document.getElementById("noEmailsMsg").classList.remove("hidden");
+    document.getElementById("segmentsSection").innerHTML="";
+    document.getElementById("emailCards").innerHTML="";
+  }else{
+    document.getElementById("noEmailsMsg").classList.add("hidden");
+    const segs=data.segments||[];
+    document.getElementById("segmentsSection").innerHTML=segs.length
+      ?`<div class="seg-bar">${segs.map(s=>`
+          <div class="seg-pill">
+            <strong>${esc(s.name)}</strong>
+            <span>${s.customer_emails?.length||0} recipients &middot; ${s.tone}</span>
+          </div>`).join("")}</div>`:""
+    document.getElementById("emailCards").innerHTML=emails.map((e,i)=>`
+      <div class="card email-card ${e.sent?"is-sent":e.error?"is-error":""}">
+        <div class="email-top">
+          <div class="email-av">${e.customer_name[0].toUpperCase()}</div>
+          <div class="email-meta">
+            <span class="email-name">${esc(e.customer_name)}</span>
+            <span class="email-addr">${esc(e.customer_email)}</span>
+          </div>
+          <span class="seg-label">${esc(e.segment)}</span>
+          <span class="st-tag ${e.sent?"st-sent":e.error?"st-err":"st-ready"}">${e.sent?"Sent":e.error?"Failed":"Ready"}</span>
+        </div>
+        <div class="email-subj">Subject: ${esc(e.subject)}</div>
+        <div class="email-prev">Preview: ${esc(e.preview)}</div>
+        <button class="text-btn" style="margin-top:8px" onclick="togglePreview(${i})">Preview email body</button>
+        <div class="email-preview hidden" id="ePreview${i}">
+          <div class="email-preview-body">${e.body_html||""}</div>
+        </div>
+        ${e.error?`<div class="err-note">Error: ${esc(e.error)}</div>`:""}
+      </div>`).join("");}
+
+  document.getElementById("reply1").textContent=data.reply_1||"";
+  document.getElementById("reply2").textContent=data.reply_2||"";
+  switchReply(1,document.querySelector(".rtab"));
+
+  const pd=data.product_data||{};
+  document.getElementById("insightGrid").innerHTML=[
+    ["Product",pd.product_name],["Category",pd.category],
+    ["Audience",pd.target_audience],["Price",pd.price_range],
+    ["Season",pd.season],["USP",pd.unique_selling_point],
+  ].map(([k,v])=>v&&v!=="Not specified"
+    ?`<div class="ic"><span class="ic-k">${k}</span><span class="ic-v">${esc(v)}</span></div>`:"")
+  .join("")+(pd.style_keywords?.length
+    ?`<div class="ic full"><span class="ic-k">Style</span><span class="ic-v">${pd.style_keywords.map(k=>`<span class="kw">${esc(k)}</span>`).join("")}</span></div>`:"");
+
+  const segs2=data.segments||[];
+  document.getElementById("segmentInsights").innerHTML=segs2.length
+    ?segs2.map(s=>`<div class="seg-block">
+        <div class="seg-row">
+          <strong>${esc(s.name)}</strong>
+          <span class="st-tag st-ready">${s.tone}</span>
+          <span class="seg-ct">${s.customer_emails?.length||0} customers</span>
+        </div>
+        <p class="seg-desc">${esc(s.description)}</p>
+        <p class="seg-angle">Angle: ${esc(s.angle)}</p>
+      </div>`).join("")
+    :"<p class='empty-note'>Add customers to see segment analysis.</p>";
+
+  document.querySelectorAll(".combo-card,.email-card,.seg-block").forEach((el,i)=>{
+    el.style.opacity="0";el.style.transform="translateY(10px)";
+    setTimeout(()=>{el.style.transition="opacity .22s ease,transform .22s ease";
+      el.style.opacity="1";el.style.transform="translateY(0)";},i*55);});
+  document.getElementById("outputPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+
+function togglePreview(i){document.getElementById("ePreview"+i).classList.toggle("hidden");}
+
+function showTab(id,btn){
+  document.querySelectorAll(".tab-pane").forEach(p=>p.classList.add("hidden"));
+  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+  document.getElementById(id).classList.remove("hidden");btn.classList.add("active");}
+
+function copyById(id,btn){
+  const el=document.getElementById(id);if(!el)return;
+  navigator.clipboard.writeText(el.textContent).then(()=>{
+    if(btn){const o=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=o,1800);}});}
+function copyHashtags(id,btn){
+  const text=[...document.querySelectorAll("#"+id+" .htag")].map(t=>t.textContent).join(" ");
+  navigator.clipboard.writeText(text).then(()=>{
+    if(btn){const o=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=o,1800);}});}
+function copyActiveReply(){
+  navigator.clipboard.writeText(document.getElementById(activeReply===1?"reply1":"reply2").textContent);}
+function switchReply(n,btn){
+  activeReply=n;
+  document.getElementById("reply1").classList.toggle("hidden",n!==1);
+  document.getElementById("reply2").classList.toggle("hidden",n!==2);
+  document.querySelectorAll(".rtab").forEach(t=>t.classList.remove("active"));
+  if(btn)btn.classList.add("active");}
+
+function openSendModal(i){
+  _activeSendIdx=i;
+  const s=document.getElementById("senderEmail")?.value||"";
+  const p=document.getElementById("appPassword")?.value||"";
+  if(s)document.getElementById("modalSenderEmail").value=s;
+  if(p)document.getElementById("modalAppPassword").value=p;
+  document.getElementById("modalStatus").classList.add("hidden");
+  document.getElementById("modalToEmail").value="";
+  document.getElementById("modalSendBtn").disabled=false;
+  document.getElementById("modalSendBtn").textContent="Send Email";
+  document.getElementById("sendModal").classList.remove("hidden");}
+function closeSendModal(){
+  document.getElementById("sendModal").classList.add("hidden");_activeSendIdx=null;}
+async function sendContentEmail(){
+  const combo=(window._combos||[])[_activeSendIdx];
+  const toEmail=document.getElementById("modalToEmail").value.trim();
+  const sender=document.getElementById("modalSenderEmail").value.trim();
+  const pass=document.getElementById("modalAppPassword").value.trim();
+  const brand=document.getElementById("brandName").value.trim();
+  const btn=document.getElementById("modalSendBtn");
+  if(!combo){showModalMsg("No content selected.","error");return;}
+  if(!toEmail){showModalMsg("Recipient email required.","error");return;}
+  if(!sender){showModalMsg("Your Gmail address required.","error");return;}
+  if(!pass){showModalMsg("App Password required.","error");return;}
+  btn.disabled=true;btn.textContent="Sending...";
+  try{
+    const res=await fetch("/send-content-email",{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({to_email:toEmail,sender_email:sender,app_password:pass,
+        brand_name:brand,platform:combo.platform,tone:combo.tone,
+        seo_title:combo.seo_title,product_description:combo.product_description,
+        social_caption:combo.social_caption,hashtags:combo.hashtags,cta:combo.cta})});
+    const data=await res.json();
+    if(data.success){showModalMsg("Sent to "+toEmail,"success");btn.textContent="Sent!";}
+    else{showModalMsg(data.error||"Failed.","error");btn.disabled=false;btn.textContent="Send Email";}
+  }catch(err){showModalMsg(err.message,"error");btn.disabled=false;btn.textContent="Send Email";}}
+function showModalMsg(msg,type){
+  const el=document.getElementById("modalStatus");
+  el.textContent=msg;el.className="modal-status ms-"+type;el.classList.remove("hidden");}
+</script>
+</body>
+</html>
